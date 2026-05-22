@@ -7,6 +7,7 @@ use App\Form\RechercheDisponibiliteType;
 use App\Repository\BureauRepository;
 use App\Repository\ReservationRepository;
 use Doctrine\ORM\EntityManagerInterface;
+use phpDocumentor\Reflection\Types\False_;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -20,6 +21,8 @@ final class ReservationController extends AbstractController
     {
         $form = $this->createForm(RechercheDisponibiliteType::class, null, ['method' => 'GET']);
         $form->handleRequest($request);
+
+
 
         $bureauParSalle = [];
         $date = null;

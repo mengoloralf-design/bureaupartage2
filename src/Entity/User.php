@@ -46,9 +46,16 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: Reservation::class, mappedBy: 'user', orphanRemoval: true)]
     private Collection $reservations;
 
+    /**
+     * @var Collection<int, ReservationVelo>
+     */
+    #[ORM\OneToMany(targetEntity: ReservationVelo::class, mappedBy: 'user')]
+    private Collection $ReservationVelo;
+
     public function __construct()
     {
         $this->reservations = new ArrayCollection();
+        $this->ReservationVelo = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -193,5 +200,35 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function eraseCredentials(): void
     {
         // @deprecated, to be removed when upgrading to Symfony 8
+    }
+
+    /**
+     * @return Collection<int, ReservationVelo>
+     */
+    public function getReservationVelo(): Collection
+    {
+        return $this->ReservationVelo;
+    }
+
+    public function addReservationVelo(ReservationVelo $reservationVelo): static
+    {
+        if (!$this->ReservationVelo->contains($reservationVelo)) {
+            $this->ReservationVelo->add($reservationVelo);
+            $reservationVelo->setUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removeReservationVelo(ReservationVelo $reservationVelo): static
+    {
+        if ($this->ReservationVelo->removeElement($reservationVelo)) {
+            // set the owning side to null (unless already changed)
+            if ($reservationVelo->getUser() === $this) {
+                $reservationVelo->setUser(null);
+            }
+        }
+
+        return $this;
     }
 }
